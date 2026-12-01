@@ -1,4 +1,6 @@
-# Razer Ambilight (fork: Chroma SDK v4 / .NET 10)
+# Razer Ambilight : Updated
+
+*Fork of Razer Ambilight by Nico Jeske, updated to Razer Chroma SDK v4, Synapse 4 and .NET 10.*
 
 > **This repository is a fork.** The original project, **Razer Ambilight**, was created by
 > **[Nico Jeske](https://github.com/nicojeske)**: <https://github.com/nicojeske/RazerAmbilight>.
