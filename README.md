@@ -1,7 +1,14 @@
-# Razer Ambilight
-[Website](https://nicojeske.de/razer-ambilight/)
+# Razer Ambilight (fork: Chroma SDK v4 / .NET 10)
 
-[Youtube Video](https://www.youtube.com/watch?v=ifXCZJyoKsw)
+> **This repository is a fork.** The original project, **Razer Ambilight**, was created by
+> **[Nico Jeske](https://github.com/nicojeske)**: <https://github.com/nicojeske/RazerAmbilight>.
+> All credit for the idea and the original code goes to him. This fork only updates the project to the
+> current Razer Chroma SDK (v4), Synapse 4 and .NET 10; the changes are listed in the
+> [Razer Chroma SDK v4 (this fork)](#razer-chroma-sdk-v4-this-fork) section below.
+> It is not an official release of the original project and is not affiliated with Razer.
+> The code stays under the original [MIT License](LICENSE) (Copyright © 2020 Nico Jeske).
+
+Original project: [Website](https://nicojeske.de/razer-ambilight/) · [Youtube Video](https://www.youtube.com/watch?v=ifXCZJyoKsw)
 
 ![](ambi_small.gif)
 
@@ -57,8 +64,14 @@ starts from the default settings. Logs are written to `%LOCALAPPDATA%\RazerAmbil
 The old `Installer\Installer.vdproj` (Visual Studio installer project) is not part of the .NET 10 build.
 
 ## Download:
-You can always download the latest release from here: https://github.com/nicojeske/RazerAmbilight/releases
+* This fork: build it with the commands above (branch `razer-sdk-v4`).
+* Original version by Nico Jeske (Chroma SDK v3, .NET Framework): https://github.com/nicojeske/RazerAmbilight/releases
+
 Make sure that you have Razer Synapse running. Otherwise the app won't work.
 
 ## Note:
-A Windows Smart Screen message may appear during installation. This tells you that my program is not signed by a certification authority recognized by Microsoft. Because these certifications cost a lot of money, which I cannot afford as a student, my program is therefore not signed.
+The executable is not signed, so Windows SmartScreen may show a warning the first time it is started.
+
+## Credits
+* Original author: [Nico Jeske](https://github.com/nicojeske) — [nicojeske/RazerAmbilight](https://github.com/nicojeske/RazerAmbilight)
+* Fork: Chroma SDK v4, Synapse 4 workaround and .NET 10 update
