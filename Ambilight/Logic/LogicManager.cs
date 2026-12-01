@@ -1,11 +1,12 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Drawing;
+using System.Windows.Forms;
+using Ambilight.Chroma;
 using Ambilight.DesktopDuplication;
 using Ambilight.GUI;
-using Colore;
-using Colore.Data;
+using Ambilight.Util;
 using NLog;
-using Color = Colore.Data.Color;
 
 namespace Ambilight.Logic
 {
@@ -16,6 +17,9 @@ namespace Ambilight.Logic
     {
         private readonly Logger logger = LogManager.GetCurrentClassLogger();
 
+        private readonly TraySettings settings;
+        private ChromaSdk _chroma;
+
         private KeyboardLogic _keyboardLogic;
         private MousePadLogic _mousePadLogic;
         private MouseLogic _mouseLogic;
@@ -23,68 +27,92 @@ namespace Ambilight.Logic
         private HeadsetLogic _headsetLogic;
         private KeypadLogic _keypadLogic;
 
-        private readonly TraySettings settings;
+        private DesktopDuplicatorReader _reader;
+        private SynapseWatcher _watcher;
 
         public LogicManager(TraySettings settings)
         {
             this.settings = settings ?? throw new ArgumentNullException(nameof(settings));
-
-            this.StartLogic(settings);
+            StartLogic();
         }
 
-        private async void StartLogic(TraySettings settings)
+        private void StartLogic()
         {
-            //Initializing Chroma SDK
-            IChroma chromaInstance = await ColoreProvider.CreateNativeAsync();
-            AppInfo appInfo = new AppInfo(
-                "Ambilight for Razer devices",
-                "Shows an ambilight effect on your Razer Chroma devices",
-                "Nico Jeske",
-                "ambilight@nicojeske.de",
-                new[]
+            _chroma = new ChromaSdk();
+
+            // Registers the app once Synapse is ready, and again whenever Synapse or the
+            // Chroma SDK service restarts. Frames sent before that are simply skipped.
+            _watcher = new SynapseWatcher(
+                _chroma,
+                () => _chroma.Initialize(
+                    "Ambilight for Razer devices",
+                    "Shows an ambilight effect on your Razer Chroma devices",
+                    "Nico Jeske",
+                    "https://github.com/nicojeske/RazerAmbilight"),
+                ex =>
                 {
-                    ApiDeviceType.Headset,
-                    ApiDeviceType.Keyboard,
-                    ApiDeviceType.Keypad,
-                    ApiDeviceType.Mouse,
-                    ApiDeviceType.Mousepad,
-                    ApiDeviceType.ChromaLink
-                },
-                Category.Application);
-            await chromaInstance.InitializeAsync(appInfo);
+                    MessageBox.Show(
+                        ex.Message + "\n\nMake sure Razer Synapse and the Razer Chroma app are installed and running, " +
+                        "and that \"Chroma Connect\" / third-party apps are allowed in the Chroma app.",
+                        "Razer Ambilight", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    Environment.Exit(1);
+                });
+            _watcher.AutoRestartEnabled = () => settings.AutoRestartSynapseEnabled;
+            _watcher.AnyDeviceEnabled = () => settings.AnyDeviceEnabled;
+            _watcher.Notify = settings.ShowNotification;
+            settings.ReconnectRequested += (s, e) => _watcher.RequestReconnect();
+            _watcher.Start();
 
-            _keyboardLogic = new KeyboardLogic(settings, chromaInstance);
-            _mousePadLogic = new MousePadLogic(settings, chromaInstance);
-            _mouseLogic = new MouseLogic(settings, chromaInstance);
-            _linkLogic = new LinkLogic(settings, chromaInstance);
-            _headsetLogic = new HeadsetLogic(settings, chromaInstance);
-            _keypadLogic = new KeypadLogic(settings, chromaInstance);
+            AppDomain.CurrentDomain.ProcessExit += (s, e) =>
+            {
+                _watcher.Dispose();
+                _chroma.Dispose();
+            };
 
-            DesktopDuplicatorReader reader = new DesktopDuplicatorReader(this, settings);
+            _keyboardLogic = new KeyboardLogic(settings, _chroma);
+            _mousePadLogic = new MousePadLogic(settings, _chroma);
+            _mouseLogic = new MouseLogic(settings, _chroma);
+            _linkLogic = new LinkLogic(settings, _chroma);
+            _headsetLogic = new HeadsetLogic(settings, _chroma);
+            _keypadLogic = new KeypadLogic(settings, _chroma);
+
+            _reader = new DesktopDuplicatorReader(this, settings);
         }
 
         /// <summary>
         /// Processes a captured Screenshot and create an Ambilight effect for the selected devices
         /// </summary>
-        /// <param name="newImage"></param>
         public void ProcessNewImage(Bitmap img)
         {
-            Bitmap newImage = new Bitmap(img);
+            // Nothing to do while the SDK is (re)connecting or when every device is disabled
+            if (_chroma == null || !_chroma.IsInitialized || !settings.AnyDeviceEnabled) return;
 
-            if (settings.KeyboardEnabled)
-                _keyboardLogic.Process(newImage);
-            if (settings.PadEnabled)
-                _mousePadLogic.Process(newImage);
-            if (settings.MouseEnabled)
-                _mouseLogic.Process(newImage);
-            if (settings.LinkEnabled)
-                _linkLogic.Process(newImage);
-            if (settings.HeadsetEnabled)
-                _headsetLogic.Process(newImage);
-            if (settings.KeypadEnabeled)
-                _keypadLogic.Process(newImage);
+            // The frame is reduced once; every device reads its grid from the same buffer
+            _frame.Load(img);
 
-            newImage.Dispose();
+            foreach (IDeviceLogic logic in EnabledDevices())
+            {
+                try
+                {
+                    logic.Process(_frame);
+                }
+                catch (Exception ex)
+                {
+                    logger.Error(ex, $"{logic.GetType().Name} failed");
+                }
+            }
+        }
+
+        private readonly FrameSampler _frame = new FrameSampler();
+
+        private IEnumerable<IDeviceLogic> EnabledDevices()
+        {
+            if (settings.KeyboardEnabled) yield return _keyboardLogic;
+            if (settings.PadEnabled) yield return _mousePadLogic;
+            if (settings.MouseEnabled) yield return _mouseLogic;
+            if (settings.LinkEnabled) yield return _linkLogic;
+            if (settings.HeadsetEnabled) yield return _headsetLogic;
+            if (settings.KeypadEnabled) yield return _keypadLogic;
         }
     }
 }

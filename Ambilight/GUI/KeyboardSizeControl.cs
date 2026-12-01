@@ -7,16 +7,19 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Colore.Effects.Keyboard;
 
 namespace Ambilight
 {
     public partial class KeyboardSizeControl : Form
     {
         private readonly EventHandler _keyboardSizeChangedHandler;
+        private readonly int _maxColumns;
+        private readonly int _maxRows;
 
-        public KeyboardSizeControl(EventHandler valuesChangedEventHandler, int keyboardWidth, int keyboardHeight)
+        public KeyboardSizeControl(EventHandler valuesChangedEventHandler, int keyboardWidth, int keyboardHeight, int maxColumns, int maxRows)
         {
+            _maxColumns = maxColumns;
+            _maxRows = maxRows;
             InitializeComponent();
 
             this.widthTxt.Text = keyboardWidth.ToString();
@@ -33,7 +36,7 @@ namespace Ambilight
         private void LocalValuesChangedEventHandler(object sender, EventArgs e)
         {
 
-            if (int.TryParse(widthTxt.Text, out var outWidth) && int.TryParse(heightTxt.Text, out var outHeight) && outWidth > 0 && outHeight > 0 && outWidth <= KeyboardConstants.MaxColumns && outHeight <= KeyboardConstants.MaxRows) 
+            if (int.TryParse(widthTxt.Text, out var outWidth) && int.TryParse(heightTxt.Text, out var outHeight) && outWidth > 0 && outHeight > 0 && outWidth <= _maxColumns && outHeight <= _maxRows) 
             {
        
                 this.saveBtn.Enabled = true;
@@ -64,8 +67,8 @@ namespace Ambilight
 
         private void defaultButtonClicked(object sender, EventArgs e)
         {
-            this.widthTxt.Text = KeyboardConstants.MaxColumns.ToString();
-            this.heightTxt.Text = KeyboardConstants.MaxRows.ToString();
+            this.widthTxt.Text = _maxColumns.ToString();
+            this.heightTxt.Text = _maxRows.ToString();
             saveBtn_Click(this, null);
         }
 

@@ -1,86 +1,59 @@
-﻿using MoreLinq;
+﻿using System;
+using System.Diagnostics;
 using NLog;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reactive;
-using System.Reactive.Linq;
-using System.Reactive.Subjects;
 
 namespace Ambilight.Util
 {
     /// <summary>
-    /// Class for logging the real FPS
+    /// Logs the real capture frame rate: every second for the first 10 seconds
+    /// (every second forever in DEBUG builds), then every 5 minutes.
     /// </summary>
     sealed class FpsLogger : IDisposable
     {
-        private Logger _log = LogManager.GetCurrentClassLogger();
+        private static readonly Logger Log = LogManager.GetCurrentClassLogger();
 
         private readonly string _name;
-        private readonly Subject<Unit> _frames = new Subject<Unit>();
-
-#if DEBUG
-        //infinite timespan sequence: forever 1s
-        private readonly IEnumerable<TimeSpan> _logTimes = MoreEnumerable.Generate(TimeSpan.FromSeconds(1), _ => TimeSpan.FromSeconds(1));
-#else
-        //infinite timespan sequence: 10x 1s, then forever 5min
-        private readonly IEnumerable<TimeSpan> _logTimes =
-            Enumerable.Repeat(TimeSpan.FromSeconds(1), 10)
-            .Concat(MoreEnumerable.Generate(TimeSpan.FromMinutes(5), _ => TimeSpan.FromMinutes(5)));
-#endif
-
-        private readonly IEnumerator<TimeSpan> _enumerator;
-        private readonly IDisposable _loggingSubscription;
-        private readonly IDisposable _valueUpdatingSubscription;
-
+        private readonly Stopwatch _window = Stopwatch.StartNew();
+        private readonly Stopwatch _sinceLastLog = Stopwatch.StartNew();
+        private int _framesInWindow;
+        private int _logCount;
 
         public FpsLogger(string name)
         {
             _name = name ?? throw new ArgumentNullException(nameof(name));
-            _enumerator = _logTimes.GetEnumerator();
-
-            var loggingTrigger = Observable.Generate(1, _ => true, i => i + 1, i => i, _ =>
-            {
-                _enumerator.MoveNext();
-                return _enumerator.Current;
-            });
-
-            var fpsObserverable = _frames
-                .Buffer(TimeSpan.FromSeconds(1))
-                .Select(nums => nums.Count);
-
-            _valueUpdatingSubscription = fpsObserverable.Subscribe(f => Fps = f);
-
-            _loggingSubscription = loggingTrigger
-                .WithLatestFrom(fpsObserverable, (_, fps) => fps)
-                .Subscribe(WriteFpsLog);
         }
 
         public int Fps { get; private set; }
 
-        /// <summary>
-        /// Writes the current fps to the log
-        /// </summary>
-        /// <param name="fps"></param>
-        private void WriteFpsLog(int fps)
+        /// <summary>Tracks a single frame. Called from the capture thread only.</summary>
+        public void TrackSingleFrame()
         {
-            _log.Debug($"there were {fps} frames for {_name} in the last second.");
+            _framesInWindow++;
+            if (_window.ElapsedMilliseconds < 1000) return;
+
+            Fps = (int)Math.Round(_framesInWindow * 1000.0 / _window.ElapsedMilliseconds);
+            _framesInWindow = 0;
+            _window.Restart();
+
+            if (_sinceLastLog.Elapsed >= NextLogInterval())
+            {
+                _logCount++;
+                _sinceLastLog.Restart();
+                Log.Debug($"there were {Fps} frames for {_name} in the last second.");
+            }
         }
 
-        /// <summary>
-        /// Tracks a single frame
-        /// </summary>
-        public void TrackSingleFrame() => _frames.OnNext(Unit.Default);
+        private TimeSpan NextLogInterval()
+        {
+#if DEBUG
+            return TimeSpan.FromSeconds(1);
+#else
+            return _logCount < 10 ? TimeSpan.FromSeconds(1) : TimeSpan.FromMinutes(5);
+#endif
+        }
 
-        /// <summary>
-        /// Disposing
-        /// </summary>
         public void Dispose()
         {
-            _valueUpdatingSubscription?.Dispose();
-            _loggingSubscription?.Dispose();
-            _frames?.Dispose();
-            _enumerator?.Dispose();
         }
     }
 }
