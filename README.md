@@ -8,7 +8,8 @@
 > current Razer Chroma SDK (v4), Synapse 4 and .NET 10; the changes are listed in the
 > [Razer Chroma SDK v4 (this fork)](#razer-chroma-sdk-v4-this-fork) section below.
 > It is not an official release of the original project and is not affiliated with Razer.
-> The code stays under the original [MIT License](LICENSE) (Copyright © 2020 Nico Jeske).
+> The code stays under the original [MIT License](LICENSE) (Copyright © 2020 Nico Jeske; fork changes © 2026 Bl4nk4242).
+> Please report problems with this fork here, not to the original author.
 
 Original project: [Website](https://nicojeske.de/razer-ambilight/) · [Youtube Video](https://www.youtube.com/watch?v=ifXCZJyoKsw)
 

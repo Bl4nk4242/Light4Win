@@ -21,7 +21,7 @@
 
     <Version>4.0.1</Version>
     <Product>Ambilight for Razer devices</Product>
-    <Copyright>Copyright Nico Jeske © 2020</Copyright>
+    <Copyright>Copyright © 2020 Nico Jeske, © 2026 Bl4nk4242 (fork)</Copyright>
     <Description>Shows an ambilight effect on Razer Chroma devices</Description>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
 

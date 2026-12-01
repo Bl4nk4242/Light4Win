@@ -47,8 +47,9 @@ namespace Ambilight.Logic
                 () => _chroma.Initialize(
                     "Ambilight for Razer devices",
                     "Shows an ambilight effect on your Razer Chroma devices",
-                    "Nico Jeske",
-                    "https://github.com/nicojeske/RazerAmbilight"),
+                    // Title kept unchanged: Synapse may know the app by it
+                    "Bl4nk4242 (fork of Razer Ambilight by Nico Jeske)",
+                    "https://github.com/Bl4nk4242/Razer-Ambilight-Updated"),
                 ex =>
                 {
                     MessageBox.Show(
