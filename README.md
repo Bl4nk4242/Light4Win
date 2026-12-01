@@ -77,3 +77,35 @@ The executable is not signed, so Windows SmartScreen may show a warning the firs
 ## Credits
 * Original author: [Nico Jeske](https://github.com/nicojeske) — [nicojeske/RazerAmbilight](https://github.com/nicojeske/RazerAmbilight)
 * Fork: Chroma SDK v4, Synapse 4 workaround and .NET 10 update
+
+## Legal notice
+
+**License.** This project is distributed under the [MIT License](LICENSE). The original code is
+Copyright © 2020 Nico Jeske; the changes made in this fork are Copyright © 2026 Bl4nk4242.
+Both notices must be kept in any copy or substantial portion of the software.
+
+**Trademarks.** Razer, Razer Chroma, Razer Synapse and the Razer logos are trademarks or registered trademarks
+of Razer Inc. Ambilight is a registered trademark of Koninklijke Philips N.V. Windows and DirectX are trademarks of
+the Microsoft group of companies. All other trademarks belong to their respective owners. These names are used only
+to describe the hardware and software this program works with (nominative use).
+
+**No affiliation.** This is an independent, free, non-commercial community project. It is **not** affiliated with,
+sponsored, endorsed or approved by Razer Inc., Koninklijke Philips N.V. or Microsoft Corporation, nor by the
+author of the original project (Nico Jeske).
+
+**Razer Chroma SDK.** The Razer Chroma SDK is not included in or distributed with this project. The program loads
+`RzChromaSDK64.dll`, which is installed on your computer by Razer Synapse, and its use is subject to Razer's own
+terms and the [Razer Chroma SDK license](https://developer.razer.com/).
+
+**Third-party components.** This project uses open-source libraries (NLog, Vortice.Windows, SharpGen.Runtime and,
+in the self-contained executable, the .NET runtime). Their licenses and copyright notices are listed in
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+**No warranty.** The software is provided "as is", without warranty of any kind (see the [LICENSE](LICENSE)).
+Use it at your own risk. In particular, the optional "Auto-restart Synapse" feature closes and restarts
+Razer Synapse on your computer; it can be turned off in the tray menu.
+
+**Privacy.** The program collects and sends no data. The screen is processed only in memory to compute the
+colours; nothing is recorded or transmitted. Settings and logs (7 days) are stored locally in `%LOCALAPPDATA%`.
+Its only communication is with the local Razer Chroma SDK installed by Razer Synapse; what Razer Synapse itself
+collects is governed by Razer's privacy policy.
