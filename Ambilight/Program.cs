@@ -15,14 +15,14 @@ namespace Ambilight
         private static Mutex _singleInstance;
 
         /// <summary>
-        /// Logging is configured in code so that Ambilight.exe is a single file:
-        /// %LOCALAPPDATA%\RazerAmbilight\logs\yyyy-MM-dd.log, Info and above, 7 days kept.
+        /// Logging is configured in code so that Light4Win.exe is a single file:
+        /// %LOCALAPPDATA%\Light4Win\logs\yyyy-MM-dd.log, Info and above, 7 days kept.
         /// </summary>
         private static Logger ConfigureLogging()
         {
             LogManager.Setup().LoadConfiguration(builder =>
                 builder.ForLogger().FilterMinLevel(LogLevel.Info).WriteToFile(
-                    fileName: "${specialfolder:folder=LocalApplicationData}/RazerAmbilight/logs/${shortdate}.log",
+                    fileName: "${specialfolder:folder=LocalApplicationData}/Light4Win/logs/${shortdate}.log",
                     layout: "${longdate} ${uppercase:${level}} ${logger:shortName=true} ${message}${onexception:${newline}${exception:format=tostring}}",
                     maxArchiveFiles: 7,
                     archiveAboveSize: 5_000_000));
@@ -35,7 +35,7 @@ namespace Ambilight
             Application.SetHighDpiMode(HighDpiMode.SystemAware);
 
             // Two instances would fight over the Desktop Duplication API and the Chroma SDK
-            _singleInstance = new Mutex(true, @"Local\RazerAmbilight", out bool firstInstance);
+            _singleInstance = new Mutex(true, @"Local\Light4Win", out bool firstInstance);
             if (!firstInstance)
             {
                 MessageBox.Show("Light4Win is already running (see the notification area).",

@@ -277,6 +277,7 @@ namespace Ambilight.GUI
             _autoRestartSynapse.Checked = AutoRestartSynapseEnabled;
             _autostart.Checked = IsAutostartEnabled();
             AutostartEnabled = _autostart.Checked;
+            if (AutostartEnabled && AutostartNeedsRefresh()) SetAutostart(true);
 
             var components = new System.ComponentModel.Container();
             var contextMenu = new ContextMenuStrip();
@@ -368,7 +369,11 @@ namespace Ambilight.GUI
             item.Checked = !item.Checked;
         }
         private const string RunKeyPath = @"Software\Microsoft\Windows\CurrentVersion\Run";
-        private const string RunValueName = "RazerAmbilight";
+        private const string RunValueName = "Light4Win";
+        /// <summary>Run value used before the rename to Light4Win.</summary>
+        private const string LegacyRunValueName = "RazerAmbilight";
+
+        private static string AutostartCommand => $"\"{Environment.ProcessPath ?? Application.ExecutablePath}\"";
 
         /// <summary>Startup-folder shortcut used by the previous versions.</summary>
         private static string LegacyShortcutPath =>
@@ -384,8 +389,9 @@ namespace Ambilight.GUI
             {
                 using (RegistryKey run = Registry.CurrentUser.CreateSubKey(RunKeyPath))
                 {
-                    if (enabled) run.SetValue(RunValueName, $"\"{Environment.ProcessPath ?? Application.ExecutablePath}\"");
+                    if (enabled) run.SetValue(RunValueName, AutostartCommand);
                     else run.DeleteValue(RunValueName, false);
+                    run.DeleteValue(LegacyRunValueName, false);
                 }
                 if (File.Exists(LegacyShortcutPath)) File.Delete(LegacyShortcutPath);
                 logger.Info("Autostart " + (enabled ? "enabled" : "disabled"));
@@ -398,14 +404,27 @@ namespace Ambilight.GUI
             }
         }
 
-        /// <summary>True when Ambilight starts with Windows (Run key, or the legacy shortcut).</summary>
+        /// <summary>True when the app starts with Windows (Run key, or a legacy value / shortcut).</summary>
         private static bool IsAutostartEnabled()
         {
             using (RegistryKey run = Registry.CurrentUser.OpenSubKey(RunKeyPath))
             {
-                if (run?.GetValue(RunValueName) != null) return true;
+                if (run?.GetValue(RunValueName) != null || run?.GetValue(LegacyRunValueName) != null) return true;
             }
             return File.Exists(LegacyShortcutPath);
+        }
+
+        /// <summary>
+        /// True when autostart still uses a legacy entry or points to another exe (moved or renamed):
+        /// it is then rewritten for this exe.
+        /// </summary>
+        private static bool AutostartNeedsRefresh()
+        {
+            using (RegistryKey run = Registry.CurrentUser.OpenSubKey(RunKeyPath))
+            {
+                if (run?.GetValue(LegacyRunValueName) != null || File.Exists(LegacyShortcutPath)) return true;
+                return !string.Equals(run?.GetValue(RunValueName) as string, AutostartCommand, StringComparison.OrdinalIgnoreCase);
+            }
         }
         private void changeKeyboardSizeHandler(object sender, EventArgs e)
         {

@@ -51,8 +51,8 @@ The Colore library has been replaced by a direct binding to the native Razer Chr
   The capture size is the real one in pixels, whatever the Windows display scaling.
 * The screen capture pauses on the lock screen, UAC prompts, Ctrl+Alt+Del or a display change, and resumes by
   itself (retried every second) instead of closing the app.
-* Autostart uses the `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` key (`RazerAmbilight`);
-  the Startup-folder shortcut of older versions is removed when the option is changed.
+* Autostart uses the `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` key (`Light4Win`);
+  the `RazerAmbilight` value and the Startup-folder shortcut of older versions are removed.
 
 ### Build
 .NET 10 SDK (Windows, x64). Screen capture uses Vortice.Windows (Direct3D 11 / DXGI Desktop Duplication).
@@ -60,11 +60,11 @@ The Colore library has been replaced by a direct binding to the native Razer Chr
 dotnet build Ambilight\Ambilight.csproj -c Release
 dotnet publish Ambilight\Ambilight.csproj -c Release -o publish
 ```
-`publish\Ambilight.exe` is a single self-contained executable (no .NET runtime and no other file needed):
-copy it anywhere, for example `%LOCALAPPDATA%\Programs\RazerAmbilight`, and enable "Autostart" from the tray menu.
-Settings are stored per executable path (`%LOCALAPPDATA%\Ambilight\Ambilight_Path_<hash>\<version>`): replacing the exe
+`publish\Light4Win.exe` is a single self-contained executable (no .NET runtime and no other file needed):
+copy it anywhere, for example `%LOCALAPPDATA%\Programs\Light4Win`, and enable "Autostart" from the tray menu.
+Settings are stored per executable path (`%LOCALAPPDATA%\Light4Win\Light4Win_Path_<hash>\<version>`): replacing the exe
 at the same place keeps them, also with a newer version (they are carried over on its first start); moving the exe
-starts from the default settings. Logs are written to `%LOCALAPPDATA%\RazerAmbilight\logs` (7 days kept).
+starts from the default settings. Logs are written to `%LOCALAPPDATA%\Light4Win\logs` (7 days kept).
 The old `Installer\Installer.vdproj` (Visual Studio installer project) is not part of the .NET 10 build.
 
 ## Download:
