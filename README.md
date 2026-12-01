@@ -1,8 +1,9 @@
-# Razer Ambilight : Updated
+# Light4Win — A fork of Razer Ambilight
 
-*Fork of Razer Ambilight by Nico Jeske, updated to Razer Chroma SDK v4, Synapse 4 and .NET 10.*
+*Ambient screen lighting for Razer Chroma devices. A fork of Razer Ambilight by Nico Jeske,
+updated to Razer Chroma SDK v4, Synapse 4 and .NET 10.*
 
-> **This repository is a fork.** The original project, **Razer Ambilight**, was created by
+> **This repository is a fork.** Light4Win is based on **Razer Ambilight**, created by
 > **[Nico Jeske](https://github.com/nicojeske)**: <https://github.com/nicojeske/RazerAmbilight>.
 > All credit for the idea and the original code goes to him. This fork only updates the project to the
 > current Razer Chroma SDK (v4), Synapse 4 and .NET 10; the changes are listed in the
@@ -39,12 +40,12 @@ The Colore library has been replaced by a direct binding to the native Razer Chr
 * "Extended layouts (Chroma SDK v4)" in the tray menu switches the extended grids on or off.
 * The "max fps" setting is now applied to the capture loop (capped at 60 fps).
 * **Synapse 4 takeover workaround:** Synapse hibernates its hidden dashboard page about two minutes after
-  it starts; an SDK app started after that is ignored until Synapse restarts. Ambilight reads the Synapse
+  it starts; an SDK app started after that is ignored until Synapse restarts. Light4Win reads the Synapse
   lighting-engine log every 30 s: if Synapse has not switched to `chromaConnect` within 60 s of the
-  registration, Ambilight closes Synapse (`RazerAppEngine.exe --exit-application`) and starts it again hidden
+  registration, Light4Win closes Synapse (`RazerAppEngine.exe --exit-application`) and starts it again hidden
   with its autostart command line (at most once every 10 minutes, gives up after 2 failed attempts).
-  Tray option: "Auto-restart Synapse if it ignores Ambilight".
-* Ambilight also re-registers by itself after a Synapse / Chroma SDK service restart, and waits for Synapse at Windows startup.
+  Tray option: "Auto-restart Synapse if it ignores Light4Win".
+* Light4Win also re-registers by itself after a Synapse / Chroma SDK service restart, and waits for Synapse at Windows startup.
 * Each frame is downscaled once on the GPU (to about 240x135, 640x180 on a 5120x1440 screen) and averaged into
   a 168x72 colour buffer that all devices read from (about 3x less CPU than resizing the screenshot for every device).
   The capture size is the real one in pixels, whatever the Windows display scaling.
@@ -77,12 +78,12 @@ The executable is not signed, so Windows SmartScreen may show a warning the firs
 
 ## Credits
 * Original author: [Nico Jeske](https://github.com/nicojeske) — [nicojeske/RazerAmbilight](https://github.com/nicojeske/RazerAmbilight)
-* Fork: Chroma SDK v4, Synapse 4 workaround and .NET 10 update
+* Light4Win fork ([Bl4nk4242](https://github.com/Bl4nk4242)): Chroma SDK v4, Synapse 4 workaround and .NET 10 update
 
 ## Legal notice
 
 **License.** This project is distributed under the [MIT License](LICENSE). The original code is
-Copyright © 2020 Nico Jeske; the changes made in this fork are Copyright © 2026 Bl4nk4242.
+Copyright © 2020 Nico Jeske; the changes made in this fork (Light4Win) are Copyright © 2026 Bl4nk4242.
 Both notices must be kept in any copy or substantial portion of the software.
 
 **Trademarks.** Razer, Razer Chroma, Razer Synapse and the Razer logos are trademarks or registered trademarks
@@ -90,7 +91,7 @@ of Razer Inc. Ambilight is a registered trademark of Koninklijke Philips N.V. Wi
 the Microsoft group of companies. All other trademarks belong to their respective owners. These names are used only
 to describe the hardware and software this program works with (nominative use).
 
-**No affiliation.** This is an independent, free, non-commercial community project. It is **not** affiliated with,
+**No affiliation.** Light4Win is an independent, free, non-commercial community project. It is **not** affiliated with,
 sponsored, endorsed or approved by Razer Inc., Koninklijke Philips N.V. or Microsoft Corporation, nor by the
 author of the original project (Nico Jeske).
 

@@ -196,7 +196,7 @@ namespace Ambilight.GUI
                 Properties.Settings.Default.Save();
             });
 
-            ToolStripMenuItem _ambiModeEnabled = new ToolStripMenuItem("'Real' Ambilight mode", null, (sender, args) =>
+            ToolStripMenuItem _ambiModeEnabled = new ToolStripMenuItem("'Real' ambient mode (screen edges)", null, (sender, args) =>
             {
                 EnableMenuItemOnClick(sender, args);
                 Properties.Settings.Default.ambiEnabled = (sender as ToolStripMenuItem).Checked;
@@ -235,7 +235,7 @@ namespace Ambilight.GUI
                 Properties.Settings.Default.Save();
             });
 
-            ToolStripMenuItem _autoRestartSynapse = new ToolStripMenuItem("Auto-restart Synapse if it ignores Ambilight", null, (sender, args) =>
+            ToolStripMenuItem _autoRestartSynapse = new ToolStripMenuItem("Auto-restart Synapse if it ignores Light4Win", null, (sender, args) =>
             {
                 EnableMenuItemOnClick(sender, args);
                 Properties.Settings.Default.autoRestartSynapse = (sender as ToolStripMenuItem).Checked;
@@ -308,7 +308,7 @@ namespace Ambilight.GUI
              notifyIcon = new NotifyIcon(components)
             {
                 Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath) ?? SystemIcons.Application,
-                Text = "Razer Ambilight",
+                Text = "Light4Win",
                 Visible = true
             };
 
@@ -330,7 +330,7 @@ namespace Ambilight.GUI
         {
             try
             {
-                notifyIcon?.ShowBalloonTip(5000, "Razer Ambilight", message, ToolTipIcon.Info);
+                notifyIcon?.ShowBalloonTip(5000, "Light4Win", message, ToolTipIcon.Info);
             }
             catch (Exception ex)
             {
@@ -393,7 +393,7 @@ namespace Ambilight.GUI
             catch (Exception ex)
             {
                 logger.Error(ex, "Could not change the autostart setting");
-                MessageBox.Show("Could not change the autostart setting: " + ex.Message, "Razer Ambilight",
+                MessageBox.Show("Could not change the autostart setting: " + ex.Message, "Light4Win",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }

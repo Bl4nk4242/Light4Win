@@ -20,9 +20,9 @@
     <SelfContained>false</SelfContained>
 
     <Version>4.0.1</Version>
-    <Product>Ambilight for Razer devices</Product>
+    <Product>Light4Win</Product>
     <Copyright>Copyright © 2020 Nico Jeske, © 2026 Bl4nk4242 (fork)</Copyright>
-    <Description>Shows an ambilight effect on Razer Chroma devices</Description>
+    <Description>Ambient screen lighting for Razer Chroma devices (a fork of Razer Ambilight by Nico Jeske)</Description>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
 
     <!-- WinForms designer resources of the legacy forms -->

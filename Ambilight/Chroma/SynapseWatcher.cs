@@ -162,7 +162,7 @@ namespace Ambilight.Chroma
             if (takeover == SynapseLightingState.Takeover.TakenOver)
             {
                 if (_restartPending || _ignoredSince != null)
-                    Log.Info("Synapse lets Ambilight drive the lighting (chromaConnect)");
+                    Log.Info("Synapse lets Light4Win drive the lighting (chromaConnect)");
                 _restartPending = false;
                 _failedRestarts = 0;
                 _ignoredSince = null;
@@ -173,24 +173,24 @@ namespace Ambilight.Chroma
             DateTime reference = since > DateTime.Now - TakeoverGracePeriod ? since : DateTime.Now;
             _ignoredSince ??= reference;
             if (DateTime.Now - _ignoredSince < TakeoverGracePeriod) return false;
-            Log.Info($"Synapse has not taken Ambilight over ({takeover}) since {_ignoredSince:HH:mm:ss}");
+            Log.Info($"Synapse has not taken Light4Win over ({takeover}) since {_ignoredSince:HH:mm:ss}");
 
             if (_restartPending)
             {
                 _restartPending = false;
                 _failedRestarts++;
-                Log.Warn($"Synapse still ignores Ambilight after a restart ({_failedRestarts}/{MaxFailedRestarts})");
+                Log.Warn($"Synapse still ignores Light4Win after a restart ({_failedRestarts}/{MaxFailedRestarts})");
                 if (_failedRestarts >= MaxFailedRestarts)
                 {
-                    Notify("Razer Synapse keeps ignoring Ambilight. Check that Ambilight is allowed in Razer Chroma > Connect.");
+                    Notify("Razer Synapse keeps ignoring Light4Win. Check that Light4Win is allowed in Razer Chroma > Connect.");
                 }
             }
 
             if (!AutoRestartEnabled() || _failedRestarts >= MaxFailedRestarts) return false;
             if (DateTime.Now - _lastRestart < RestartCooldown) return false;
 
-            Log.Warn("Restarting Razer Synapse so that it takes Ambilight over");
-            Notify("Razer Synapse ignored Ambilight: restarting Synapse...");
+            Log.Warn("Restarting Razer Synapse so that it takes Light4Win over");
+            Notify("Razer Synapse ignored Light4Win: restarting Synapse...");
             _lastRestart = DateTime.Now;
             _ignoredSince = null;
 

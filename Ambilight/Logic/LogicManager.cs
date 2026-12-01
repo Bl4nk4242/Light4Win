@@ -45,17 +45,17 @@ namespace Ambilight.Logic
             _watcher = new SynapseWatcher(
                 _chroma,
                 () => _chroma.Initialize(
-                    "Ambilight for Razer devices",
-                    "Shows an ambilight effect on your Razer Chroma devices",
-                    // Title kept unchanged: Synapse may know the app by it
+                    "Light4Win",
+                    "Ambient screen lighting for Razer Chroma devices",
+                    // Name shown in Razer Chroma > Connect
                     "Bl4nk4242 (fork of Razer Ambilight by Nico Jeske)",
-                    "https://github.com/Bl4nk4242/Razer-Ambilight-Updated"),
+                    "https://github.com/Bl4nk4242/Light4Win"),
                 ex =>
                 {
                     MessageBox.Show(
                         ex.Message + "\n\nMake sure Razer Synapse and the Razer Chroma app are installed and running, " +
                         "and that \"Chroma Connect\" / third-party apps are allowed in the Chroma app.",
-                        "Razer Ambilight", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        "Light4Win", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     Environment.Exit(1);
                 });
             _watcher.AutoRestartEnabled = () => settings.AutoRestartSynapseEnabled;

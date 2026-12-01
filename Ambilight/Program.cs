@@ -38,15 +38,15 @@ namespace Ambilight
             _singleInstance = new Mutex(true, @"Local\RazerAmbilight", out bool firstInstance);
             if (!firstInstance)
             {
-                MessageBox.Show("Razer Ambilight is already running (see the notification area).",
-                    "Razer Ambilight", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Light4Win is already running (see the notification area).",
+                    "Light4Win", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
             AppDomain.CurrentDomain.UnhandledException += (s, e) =>
                 logger.Fatal(e.ExceptionObject as Exception, "Unhandled exception");
 
-            logger.Info($" --- Razer Ambilight {typeof(Program).Assembly.GetName().Version} (.NET {Environment.Version}, Chroma SDK v4) ----");
+            logger.Info($" --- Light4Win {typeof(Program).Assembly.GetName().Version} (.NET {Environment.Version}, Chroma SDK v4) ----");
 
             UpgradeSettings();
 
