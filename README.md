@@ -68,7 +68,8 @@ starts from the default settings. Logs are written to `%LOCALAPPDATA%\Light4Win\
 The old `Installer\Installer.vdproj` (Visual Studio installer project) is not part of the .NET 10 build.
 
 ## Download:
-* This fork: build it with the commands above (branch `razer-sdk-v4`).
+* Light4Win: download `Light4Win.exe` from the [latest release](https://github.com/Bl4nk4242/Light4Win/releases/latest),
+  or build it with the commands above (branch `razer-sdk-v4`).
 * Original version by Nico Jeske (Chroma SDK v3, .NET Framework): https://github.com/nicojeske/RazerAmbilight/releases
 
 Make sure that you have Razer Synapse running. Otherwise the app won't work.
